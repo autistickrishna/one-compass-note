@@ -12,18 +12,12 @@
       --bg: #faf9f5;
       --surface: #ffffff;
       --border: #e5e0d5;
-      --ink: #1e293b;
+      --ink: #0f172a;
       --muted: #526071;
-      --slate-bg: #f1f5f9;
-      --slate-border: #cbd5e1;
       --teal: #0d9488;
       --teal-deep: #0f766e;
-      --teal-bg: #f0fdfa;
-      --teal-border: #99f6e4;
-      --teal-text: #134e4a;
-      --amber: #b45309;
+      --amber: #d97706;
       --amber-bg: #fffbeb;
-      --amber-border: #fde68a;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,14 +28,14 @@
         radial-gradient(640px 360px at 92% 100%, rgba(217, 119, 6, 0.06), transparent 65%),
         var(--bg);
       color: var(--ink);
-      line-height: 1.55;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
     .wrap {
-      max-width: 780px;
+      max-width: 840px;
       margin: 0 auto;
-      padding: 48px 22px 72px;
+      padding: 44px 20px 68px;
     }
 
     @keyframes flowIn {
@@ -49,10 +43,10 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .fade { animation: flowIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .d1 { animation-delay: 0.06s; }
-    .d2 { animation-delay: 0.12s; }
-    .d3 { animation-delay: 0.18s; }
-    .d4 { animation-delay: 0.24s; }
+    .d1 { animation-delay: 0.07s; }
+    .d2 { animation-delay: 0.14s; }
+    .d3 { animation-delay: 0.21s; }
+    .d4 { animation-delay: 0.28s; }
 
     .kicker {
       font-size: 11px;
@@ -60,174 +54,90 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--teal-deep);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     h1 {
       font-family: "Instrument Serif", Georgia, serif;
-      font-size: clamp(34px, 5.2vw, 50px);
+      font-size: clamp(32px, 5vw, 48px);
       font-weight: 400;
       line-height: 1.1;
       letter-spacing: -0.015em;
-      color: #0f172a;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
-
     h1 em { color: var(--teal-deep); font-style: italic; }
 
     .intro {
-      font-size: 16px;
+      font-size: 15.5px;
       color: var(--muted);
       max-width: 660px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
     .intro strong { color: var(--ink); font-weight: 600; }
 
-    /* Side-by-side comparison */
-    .compare {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 30px;
-    }
-
-    .comp-box {
-      border-radius: 16px;
-      padding: 18px 20px;
-      border: 1.5px solid var(--slate-border);
-      background: var(--slate-bg);
-    }
-    .comp-box.teal {
-      background: var(--teal-bg);
-      border-color: var(--teal-border);
-    }
-
-    .comp-label {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: #475569;
-      margin-bottom: 10px;
-    }
-    .comp-box.teal .comp-label { color: var(--teal-deep); }
-
-    .steps {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 13.5px;
-      color: #334155;
-    }
-    .comp-box.teal .steps { color: var(--teal-text); }
-    .steps span b { font-weight: 600; color: var(--ink); }
-    .comp-box.teal .steps span b { color: #0f766e; }
-
-    /* Section heading */
-    .sec-head {
-      margin: 30px 0 14px;
-    }
-    .sec-head h2 {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: 30px;
-      font-weight: 400;
-      color: #0f172a;
-      margin-bottom: 4px;
-    }
-    .sec-head p {
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    /* Grounded subject cards */
-    .subject-card {
+    .viz-card {
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: 18px;
-      padding: 22px 24px;
-      margin-bottom: 16px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
       box-shadow: 0 8px 26px rgba(15, 23, 42, 0.04);
     }
 
-    .sub-top {
+    .viz-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid #efece4;
+      margin-bottom: 10px;
     }
-    .sub-top h3 {
-      font-size: 20px;
+    .viz-head h2 {
+      font-size: 16px;
       font-weight: 700;
-      color: #0f172a;
+      color: var(--ink);
     }
-    .domain-tag {
-      font-size: 11px;
+    .viz-tag {
+      font-size: 10.5px;
       font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 99px;
-      background: var(--amber-bg);
-      color: var(--amber);
-      border: 1px solid var(--amber-border);
-    }
-
-    .anatomy {
-      display: grid;
-      grid-template-columns: 155px 1fr;
-      gap: 10px 16px;
-      font-size: 13.5px;
-    }
-    .an-k {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
       letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: #f0fdfa;
       color: var(--teal-deep);
-      padding-top: 2px;
+      border: 1px solid #99f6e4;
     }
-    .an-v {
-      color: #334155;
-      line-height: 1.5;
-    }
-    .an-v code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      background: #f1f5f9;
-      padding: 1px 5px;
-      border-radius: 5px;
-      color: #0f172a;
+    .viz-tag.amber {
+      background: var(--amber-bg);
+      color: #b45309;
+      border-color: #fde68a;
     }
 
-    /* Calm human closing */
-    .closing {
-      margin-top: 30px;
-      border-top: 1.5px solid var(--border);
-      padding-top: 22px;
-      font-size: 15px;
-      color: #334155;
-      line-height: 1.65;
+    .viz-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
     }
-    .closing p { margin-bottom: 12px; }
-    .closing strong { color: #0f172a; }
+
+    .closing {
+      margin-top: 24px;
+      border-top: 1.5px solid var(--border);
+      padding-top: 20px;
+      font-size: 14.8px;
+      color: #334155;
+      line-height: 1.6;
+    }
     .closing-q {
       margin-top: 14px;
       background: var(--amber-bg);
-      border-left: 3px solid #d97706;
+      border-left: 3px solid var(--amber);
       padding: 12px 16px;
       border-radius: 8px;
       color: #78350f;
-      font-size: 14.5px;
+      font-size: 14.2px;
     }
 
-    @media (max-width: 620px) {
-      .wrap { padding: 32px 16px 56px; }
-      .compare { grid-template-columns: 1fr; }
-      .anatomy { grid-template-columns: 1fr; gap: 3px; }
-      .an-k { padding-top: 8px; }
-    }
     @media (prefers-reduced-motion: reduce) {
       .fade { animation: none; }
     }
@@ -236,96 +146,247 @@
 <body>
   <main class="wrap">
     <header class="fade">
-      <div class="kicker">A Short Note Before We Talk</div>
+      <div class="kicker">A Short Visual Note Before We Talk</div>
       <h1>Before choosing a career, most students never see <em>what a subject actually is.</em></h1>
       <p class="intro">
-        School teaches chapters to pass exams. Career platforms let students try a slice of a job — which is genuinely more useful than choosing blindly.
-        <strong>What's still missing in between is the subject itself:</strong> what a field tries to understand, the core concepts holding it together, how it verifies claims, and how it connects to other disciplines.
+        School teaches chapters for exams. Career platforms let you try a job task — much better than choosing blind.
+        <strong>What's missing in between is the map of real knowledge itself.</strong>
       </p>
     </header>
 
-    <section class="compare fade d1">
-      <div class="comp-box">
-        <div class="comp-label">Usual Path · Label / Task First</div>
-        <div class="steps">
-          <span>1. Pick a familiar label <b>(IB, MBBS, CS, CA)</b></span>
-          <span>2. Memorize terms or try a mock workflow</span>
-          <span>3. Judge whether you "like the vibe"</span>
-          <span>4. Commit years before seeing the bigger field</span>
-        </div>
+    <!-- VISUAL 1: THE STRUCTURAL CONTRAST -->
+    <section class="viz-card fade d1">
+      <div class="viz-head">
+        <h2>The Missing Layer Between Exams and Career Labels</h2>
+        <span class="viz-tag amber">Why the jump feels blind</span>
       </div>
-      <div class="comp-box teal">
-        <div class="comp-label">Missing Layer · Knowledge First</div>
-        <div class="steps">
-          <span>1. Understand the <b>core question</b> of the subject</span>
-          <span>2. Build the <b>foundational concepts</b> that unlock it</span>
-          <span>3. See <b>how claims are tested</b> in that field</span>
-          <span>4. Discover <b>connected fields &amp; real domains</b></span>
-        </div>
-      </div>
+      <svg viewBox="0 0 780 230" role="img" aria-label="Comparison of Label/Task First vs Knowledge First">
+        <defs>
+          <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+          </marker>
+          <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+          </marker>
+        </defs>
+
+        <!-- TOP TRACK: USUAL PATH -->
+        <text x="16" y="28" font-size="11" font-weight="700" fill="#64748b" letter-spacing="1">USUAL PATH · LABEL / TASK FIRST</text>
+
+        <rect x="16" y="42" width="142" height="52" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="87" y="64" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Exam Chapters</text>
+        <text x="87" y="81" text-anchor="middle" font-size="10.5" fill="#64748b">Memorize syllabus</text>
+
+        <!-- Dashed missing gap -->
+        <rect x="192" y="40" width="210" height="56" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 5"/>
+        <text x="297" y="64" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">Skipped: Subject Clarity</text>
+        <text x="297" y="81" text-anchor="middle" font-size="10.5" fill="#92400e">No mental model yet</text>
+
+        <path d="M 158 52 Q 297 8 432 52" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4 4" marker-end="url(#arrSlate)"/>
+
+        <rect x="436" y="42" width="150" height="52" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="511" y="64" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Role / Mock Task</text>
+        <text x="511" y="81" text-anchor="middle" font-size="10.5" fill="#64748b">IB · MBBS · CS · CA</text>
+
+        <line x1="586" y1="68" x2="618" y2="68" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+
+        <rect x="622" y="42" width="142" height="52" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+        <text x="693" y="64" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">Guess if It Fits</text>
+        <text x="693" y="81" text-anchor="middle" font-size="10.5" fill="#475569">High cost to pivot</text>
+
+        <!-- Divider -->
+        <line x1="16" y1="118" x2="764" y2="118" stroke="#e5e0d5" stroke-width="1"/>
+
+        <!-- BOTTOM TRACK: KNOWLEDGE FIRST -->
+        <text x="16" y="144" font-size="11" font-weight="700" fill="#0f766e" letter-spacing="1">MISSING LAYER · KNOWLEDGE FIRST</text>
+
+        <rect x="16" y="158" width="132" height="54" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+        <text x="82" y="181" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">Core Question</text>
+        <text x="82" y="197" text-anchor="middle" font-size="10" fill="#92400e">What is this studying?</text>
+
+        <line x1="148" y1="185" x2="170" y2="185" stroke="#0d9488" stroke-width="2" marker-end="url(#arrTeal)"/>
+
+        <rect x="174" y="158" width="136" height="54" rx="10" fill="#e6faf6" stroke="#0d9488" stroke-width="1.6"/>
+        <text x="242" y="181" text-anchor="middle" font-size="12" font-weight="700" fill="#134e4a">Core Concepts</text>
+        <text x="242" y="197" text-anchor="middle" font-size="10" fill="#0f766e">Real foundations</text>
+
+        <line x1="310" y1="185" x2="332" y2="185" stroke="#0d9488" stroke-width="2" marker-end="url(#arrTeal)"/>
+
+        <rect x="336" y="158" width="136" height="54" rx="10" fill="#e6faf6" stroke="#0d9488" stroke-width="1.6"/>
+        <text x="404" y="181" text-anchor="middle" font-size="12" font-weight="700" fill="#134e4a">How It Verifies</text>
+        <text x="404" y="197" text-anchor="middle" font-size="10" fill="#0f766e">Proof, data &amp; tests</text>
+
+        <line x1="472" y1="185" x2="494" y2="185" stroke="#0d9488" stroke-width="2" marker-end="url(#arrTeal)"/>
+
+        <rect x="498" y="158" width="128" height="54" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+        <text x="562" y="181" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">Linked Fields</text>
+        <text x="562" y="197" text-anchor="middle" font-size="10" fill="#92400e">Adjacent subjects</text>
+
+        <line x1="626" y1="185" x2="648" y2="185" stroke="#0d9488" stroke-width="2" marker-end="url(#arrTeal)"/>
+
+        <rect x="652" y="158" width="112" height="54" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+        <text x="708" y="181" text-anchor="middle" font-size="12" font-weight="700" fill="#115e59">Real Paths</text>
+        <text x="708" y="197" text-anchor="middle" font-size="10" fill="#0f766e">Roles emerge</text>
+      </svg>
     </section>
 
-    <div class="sec-head fade d2">
-      <h2>What that actually looks like (two real subjects)</h2>
-      <p>No cute analogies — just the real structure of knowledge underneath two very different disciplines.</p>
-    </div>
-
-    <section class="subject-card fade d2">
-      <div class="sub-top">
-        <h3>Economics &amp; Finance</h3>
-        <span class="domain-tag">Social Sciences</span>
+    <!-- VISUAL 2: ECONOMICS & FINANCE ANATOMY -->
+    <section class="viz-card fade d2">
+      <div class="viz-head">
+        <h2>Real Anatomy 01 · Economics &amp; Finance</h2>
+        <span class="viz-tag">Social Sciences</span>
       </div>
-      <div class="anatomy">
-        <div class="an-k">Core question</div>
-        <div class="an-v">How are scarce resources allocated, priced, and financed over time under uncertainty?</div>
+      <svg viewBox="0 0 780 235" role="img" aria-label="Knowledge graph of Economics and Finance">
+        <!-- Column Labels -->
+        <text x="86" y="18" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b" letter-spacing="0.8">CORE QUESTION</text>
+        <text x="275" y="18" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e" letter-spacing="0.8">FOUNDATIONAL CONCEPTS</text>
+        <text x="478" y="18" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309" letter-spacing="0.8">CONNECTED SUBJECTS</text>
+        <text x="676" y="18" text-anchor="middle" font-size="9.5" font-weight="700" fill="#115e59" letter-spacing="0.8">REAL DOMAINS</text>
 
-        <div class="an-k">Foundational concepts</div>
-        <div class="an-v">Supply &amp; demand · Opportunity cost · Time value of money (<code>PV = FV / (1+r)<sup>n</sup></code>) · Risk vs. return · Accounting identity (<code>Assets = Liabilities + Equity</code>)</div>
+        <!-- Connectors Col1 -> Col2 -->
+        <path d="M156 122 C180 122, 180 54, 198 54" fill="none" stroke="#99f6e4" stroke-width="2"/>
+        <path d="M156 122 C180 122, 180 100, 198 100" fill="none" stroke="#99f6e4" stroke-width="2"/>
+        <path d="M156 122 C180 122, 180 146, 198 146" fill="none" stroke="#99f6e4" stroke-width="2"/>
+        <path d="M156 122 C180 122, 180 192, 198 192" fill="none" stroke="#99f6e4" stroke-width="2"/>
 
-        <div class="an-k">How it verifies claims</div>
-        <div class="an-v">Financial statements, historical market data, natural experiments, and statistical comparison (separating correlation from cause).</div>
+        <!-- Connectors Col2 -> Col3 -->
+        <path d="M352 54 C382 54, 382 68, 408 68" fill="none" stroke="#fcd34d" stroke-width="1.8"/>
+        <path d="M352 100 C382 100, 382 68, 408 68" fill="none" stroke="#fcd34d" stroke-width="1.8"/>
+        <path d="M352 146 C382 146, 382 122, 408 122" fill="none" stroke="#fcd34d" stroke-width="1.8"/>
+        <path d="M352 192 C382 192, 382 176, 408 176" fill="none" stroke="#fcd34d" stroke-width="1.8"/>
+        <path d="M352 100 C382 100, 382 176, 408 176" fill="none" stroke="#fcd34d" stroke-width="1.2" stroke-dasharray="3 3"/>
 
-        <div class="an-k">Connects directly to</div>
-        <div class="an-v"><strong>Mathematics</strong> (probability, optimization) · <strong>Psychology</strong> (decision biases) · <strong>Law &amp; Policy</strong> (contracts, taxation, regulation)</div>
+        <!-- Connectors Col3 -> Col4 -->
+        <path d="M548 68 C574 68, 574 48, 594 48" fill="none" stroke="#5eead4" stroke-width="1.8"/>
+        <path d="M548 68 C574 68, 574 96, 594 96" fill="none" stroke="#5eead4" stroke-width="1.8"/>
+        <path d="M548 122 C574 122, 574 144, 594 144" fill="none" stroke="#5eead4" stroke-width="1.8"/>
+        <path d="M548 176 C574 176, 574 192, 594 192" fill="none" stroke="#5eead4" stroke-width="1.8"/>
 
-        <div class="an-k">Where it actually leads</div>
-        <div class="an-v">Corporate finance · Central banking &amp; macro policy · Insurance &amp; risk modeling · Credit &amp; equity research · Development economics</div>
-      </div>
+        <!-- Col 1 -->
+        <rect x="16" y="76" width="140" height="92" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+        <text x="86" y="106" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">How are scarce</text>
+        <text x="86" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">resources priced</text>
+        <text x="86" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">&amp; financed over</text>
+        <text x="86" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">uncertainty?</text>
+
+        <!-- Col 2 -->
+        <rect x="198" y="34" width="154" height="38" rx="9" fill="#e6faf6" stroke="#0d9488" stroke-width="1.5"/>
+        <text x="275" y="57" text-anchor="middle" font-size="11.5" font-weight="600" fill="#134e4a">Supply &amp; Demand</text>
+
+        <rect x="198" y="80" width="154" height="38" rx="9" fill="#e6faf6" stroke="#0d9488" stroke-width="1.5"/>
+        <text x="275" y="103" text-anchor="middle" font-size="11.5" font-weight="600" fill="#134e4a">Time Value · PV/FV</text>
+
+        <rect x="198" y="126" width="154" height="38" rx="9" fill="#e6faf6" stroke="#0d9488" stroke-width="1.5"/>
+        <text x="275" y="149" text-anchor="middle" font-size="11.5" font-weight="600" fill="#134e4a">Risk vs. Return</text>
+
+        <rect x="198" y="172" width="154" height="38" rx="9" fill="#e6faf6" stroke="#0d9488" stroke-width="1.5"/>
+        <text x="275" y="195" text-anchor="middle" font-size="11" font-weight="600" fill="#134e4a">Assets = Liab + Equity</text>
+
+        <!-- Col 3 -->
+        <rect x="408" y="46" width="140" height="44" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+        <text x="478" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">Mathematics</text>
+        <text x="478" y="81" text-anchor="middle" font-size="9.5" fill="#92400e">Probability · Calculus</text>
+
+        <rect x="408" y="100" width="140" height="44" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+        <text x="478" y="120" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">Psychology</text>
+        <text x="478" y="135" text-anchor="middle" font-size="9.5" fill="#92400e">Decision Biases</text>
+
+        <rect x="408" y="154" width="140" height="44" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+        <text x="478" y="174" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">Law &amp; Policy</text>
+        <text x="478" y="189" text-anchor="middle" font-size="9.5" fill="#92400e">Contracts · Regulation</text>
+
+        <!-- Col 4 -->
+        <rect x="594" y="30" width="168" height="36" rx="9" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+        <text x="678" y="52" text-anchor="middle" font-size="11.2" font-weight="600" fill="#115e59">Corporate Finance</text>
+
+        <rect x="594" y="78" width="168" height="36" rx="9" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+        <text x="678" y="100" text-anchor="middle" font-size="11.2" font-weight="600" fill="#115e59">Equity &amp; Credit Markets</text>
+
+        <rect x="594" y="126" width="168" height="36" rx="9" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+        <text x="678" y="148" text-anchor="middle" font-size="11.2" font-weight="600" fill="#115e59">Insurance &amp; Risk</text>
+
+        <rect x="594" y="174" width="168" height="36" rx="9" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+        <text x="678" y="196" text-anchor="middle" font-size="11.2" font-weight="600" fill="#115e59">Macro &amp; Dev. Policy</text>
+      </svg>
     </section>
 
-    <section class="subject-card fade d3">
-      <div class="sub-top">
-        <h3>Biology &amp; Medicine</h3>
-        <span class="domain-tag">Life &amp; Health Sciences</span>
+    <!-- VISUAL 3: BIOLOGY & MEDICINE ANATOMY -->
+    <section class="viz-card fade d3">
+      <div class="viz-head">
+        <h2>Real Anatomy 02 · Biology &amp; Medicine</h2>
+        <span class="viz-tag">Life &amp; Health Sciences</span>
       </div>
-      <div class="anatomy">
-        <div class="an-k">Core question</div>
-        <div class="an-v">How do living systems maintain function, adapt, and break down — and how do we intervene safely?</div>
+      <svg viewBox="0 0 780 235" role="img" aria-label="Knowledge graph of Biology and Medicine">
+        <text x="86" y="18" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b" letter-spacing="0.8">CORE QUESTION</text>
+        <text x="275" y="18" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e" letter-spacing="0.8">FOUNDATIONAL CONCEPTS</text>
+        <text x="478" y="18" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309" letter-spacing="0.8">CONNECTED SUBJECTS</text>
+        <text x="676" y="18" text-anchor="middle" font-size="9.5" font-weight="700" fill="#115e59" letter-spacing="0.8">REAL DOMAINS</text>
 
-        <div class="an-k">Foundational concepts</div>
-        <div class="an-v">Cell structure &amp; cellular energy (ATP) · Central dogma (<code>DNA → RNA → Protein</code>) · Homeostasis (glucose, temperature, pH regulation) · Pathogens &amp; immune response</div>
+        <path d="M156 122 C180 122, 180 54, 198 54" fill="none" stroke="#99f6e4" stroke-width="2"/>
+        <path d="M156 122 C180 122, 180 100, 198 100" fill="none" stroke="#99f6e4" stroke-width="2"/>
+        <path d="M156 122 C180 122, 180 146, 198 146" fill="none" stroke="#99f6e4" stroke-width="2"/>
+        <path d="M156 122 C180 122, 180 192, 198 192" fill="none" stroke="#99f6e4" stroke-width="2"/>
 
-        <div class="an-k">How it verifies claims</div>
-        <div class="an-v">Controlled laboratory experiments, randomized clinical trials (measuring outcomes against a control group), and diagnostic sensitivity/specificity.</div>
+        <path d="M352 54 C382 54, 382 68, 408 68" fill="none" stroke="#fcd34d" stroke-width="1.8"/>
+        <path d="M352 100 C382 100, 382 68, 408 68" fill="none" stroke="#fcd34d" stroke-width="1.8"/>
+        <path d="M352 146 C382 146, 382 122, 408 122" fill="none" stroke="#fcd34d" stroke-width="1.8"/>
+        <path d="M352 192 C382 192, 382 176, 408 176" fill="none" stroke="#fcd34d" stroke-width="1.8"/>
 
-        <div class="an-k">Connects directly to</div>
-        <div class="an-v"><strong>Chemistry</strong> (molecular reactions, drug design) · <strong>Physics</strong> (fluid pressure, optics, MRI/imaging) · <strong>Statistics</strong> (trial evidence, false positives)</div>
+        <path d="M548 68 C574 68, 574 48, 594 48" fill="none" stroke="#5eead4" stroke-width="1.8"/>
+        <path d="M548 122 C574 122, 574 96, 594 96" fill="none" stroke="#5eead4" stroke-width="1.8"/>
+        <path d="M548 176 C574 176, 574 144, 594 144" fill="none" stroke="#5eead4" stroke-width="1.8"/>
+        <path d="M548 176 C574 176, 574 192, 594 192" fill="none" stroke="#5eead4" stroke-width="1.8"/>
 
-        <div class="an-k">Where it actually leads</div>
-        <div class="an-v">Clinical medicine · Pharmacology · Epidemiology &amp; public health · Genetics &amp; biotechnology · Neuroscience</div>
-      </div>
+        <rect x="16" y="76" width="140" height="92" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+        <text x="86" y="106" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">How do living</text>
+        <text x="86" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">systems function,</text>
+        <text x="86" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">fail &amp; recover</text>
+        <text x="86" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">safely?</text>
+
+        <rect x="198" y="34" width="154" height="38" rx="9" fill="#e6faf6" stroke="#0d9488" stroke-width="1.5"/>
+        <text x="275" y="57" text-anchor="middle" font-size="11.5" font-weight="600" fill="#134e4a">Cells &amp; Energy (ATP)</text>
+
+        <rect x="198" y="80" width="154" height="38" rx="9" fill="#e6faf6" stroke="#0d9488" stroke-width="1.5"/>
+        <text x="275" y="103" text-anchor="middle" font-size="11.5" font-weight="600" fill="#134e4a">DNA → RNA → Protein</text>
+
+        <rect x="198" y="126" width="154" height="38" rx="9" fill="#e6faf6" stroke="#0d9488" stroke-width="1.5"/>
+        <text x="275" y="149" text-anchor="middle" font-size="11.5" font-weight="600" fill="#134e4a">Homeostasis (pH, Sugar)</text>
+
+        <rect x="198" y="172" width="154" height="38" rx="9" fill="#e6faf6" stroke="#0d9488" stroke-width="1.5"/>
+        <text x="275" y="195" text-anchor="middle" font-size="11.5" font-weight="600" fill="#134e4a">Immune Response</text>
+
+        <rect x="408" y="46" width="140" height="44" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+        <text x="478" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">Chemistry</text>
+        <text x="478" y="81" text-anchor="middle" font-size="9.5" fill="#92400e">Reactions · Drug Design</text>
+
+        <rect x="408" y="100" width="140" height="44" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+        <text x="478" y="120" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">Physics</text>
+        <text x="478" y="135" text-anchor="middle" font-size="9.5" fill="#92400e">Pressure · Optics · MRI</text>
+
+        <rect x="408" y="154" width="140" height="44" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+        <text x="478" y="174" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">Statistics</text>
+        <text x="478" y="189" text-anchor="middle" font-size="9.5" fill="#92400e">Clinical Trials · Odds</text>
+
+        <rect x="594" y="30" width="168" height="36" rx="9" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+        <text x="678" y="52" text-anchor="middle" font-size="11.2" font-weight="600" fill="#115e59">Pharmacology &amp; Biotech</text>
+
+        <rect x="594" y="78" width="168" height="36" rx="9" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+        <text x="678" y="100" text-anchor="middle" font-size="11.2" font-weight="600" fill="#115e59">Diagnostics &amp; Imaging</text>
+
+        <rect x="594" y="126" width="168" height="36" rx="9" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+        <text x="678" y="148" text-anchor="middle" font-size="11.2" font-weight="600" fill="#115e59">Clinical Medicine</text>
+
+        <rect x="594" y="174" width="168" height="36" rx="9" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+        <text x="678" y="196" text-anchor="middle" font-size="11.2" font-weight="600" fill="#115e59">Epidemiology &amp; Pub. Health</text>
+      </svg>
     </section>
 
     <section class="closing fade d4">
       <p>
-        Economics &amp; Finance is just one corner of a much larger map of knowledge — right beside Physics, Computer Science, Law, Psychology, Earth Science, Engineering, and the Humanities.
-        When someone actually understands the <strong>real concepts and connections</strong> of a subject first, career roles stop being blind guesses and become much clearer outcomes.
-      </p>
-      <p>
-        That's the thinking I've been exploring. Since your team at 4Decades watches students navigate this gap firsthand, I'd genuinely love to hear how you see it.
+        Economics &amp; Finance is just one node inside a much larger map — right beside Physics, Computer Science, Law, Psychology, Earth Science, Engineering, and the Humanities. Once someone sees the <strong>actual structure of a subject</strong>, career roles stop being blind guesses.
       </p>
       <div class="closing-q">
-        <strong>One question I'm genuinely curious to ask you:</strong> When a student struggles with or dislikes one of your simulations, how often is it because they don't like the work — versus not having the underlying subject clarity yet?
+        <strong>One question I'm genuinely curious to ask you:</strong> When a student dislikes one of your simulations, how often is it because they don't like the work — versus never having seen the underlying subject clearly first?
       </div>
     </section>
   </main>
