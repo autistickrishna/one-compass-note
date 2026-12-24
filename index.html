@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Most Career Discovery Is Backwards.</title>
+  <title>Understanding a Subject Before Picking a Path</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -13,325 +13,321 @@
       --surface: #ffffff;
       --border: #e5e0d5;
       --ink: #1e293b;
-      --muted: #64748b;
-      --slate-bg: #eef1f4;
-      --slate-stroke: #64748b;
+      --muted: #526071;
+      --slate-bg: #f1f5f9;
+      --slate-border: #cbd5e1;
       --teal: #0d9488;
       --teal-deep: #0f766e;
-      --teal-bg: #e6faf6;
+      --teal-bg: #f0fdfa;
+      --teal-border: #99f6e4;
       --teal-text: #134e4a;
-      --amber: #d97706;
+      --amber: #b45309;
       --amber-bg: #fffbeb;
-      --amber-text: #78350f;
+      --amber-border: #fde68a;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       background:
-        radial-gradient(600px 360px at 10% 0%, rgba(13, 148, 136, 0.08), transparent 65%),
-        radial-gradient(600px 360px at 90% 100%, rgba(217, 119, 6, 0.08), transparent 65%),
+        radial-gradient(640px 360px at 8% 0%, rgba(13, 148, 136, 0.06), transparent 65%),
+        radial-gradient(640px 360px at 92% 100%, rgba(217, 119, 6, 0.06), transparent 65%),
         var(--bg);
       color: var(--ink);
-      min-height: 100vh;
-      line-height: 1.5;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
 
     .wrap {
-      max-width: 680px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 44px 20px 64px;
+      padding: 48px 22px 72px;
     }
 
     @keyframes flowIn {
-      from { opacity: 0; transform: translateY(12px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    .fade { animation: flowIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .d1 { animation-delay: 0.06s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.18s; }
+    .d4 { animation-delay: 0.24s; }
 
-    .beat {
-      animation: flowIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .beat:nth-child(2) { animation-delay: 0.08s; }
-    .beat:nth-child(3) { animation-delay: 0.16s; }
-    .beat:nth-child(4) { animation-delay: 0.24s; }
-    .beat:nth-child(5) { animation-delay: 0.32s; }
-
-    .eyebrow {
+    .kicker {
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--teal);
+      color: var(--teal-deep);
       margin-bottom: 12px;
     }
 
     h1 {
       font-family: "Instrument Serif", Georgia, serif;
-      font-size: clamp(40px, 7vw, 60px);
+      font-size: clamp(34px, 5.2vw, 50px);
       font-weight: 400;
-      line-height: 1.04;
-      letter-spacing: -0.02em;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
       color: #0f172a;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
-    h1 em {
-      color: var(--teal-deep);
-      font-style: italic;
-    }
+    h1 em { color: var(--teal-deep); font-style: italic; }
 
-    .lead {
-      font-size: 16.5px;
+    .intro {
+      font-size: 16px;
       color: var(--muted);
-      max-width: 560px;
+      max-width: 660px;
       margin-bottom: 28px;
     }
+    .intro strong { color: var(--ink); font-weight: 600; }
 
-    .lead strong {
-      color: var(--ink);
-      font-weight: 600;
+    /* Side-by-side comparison */
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 30px;
     }
 
-    .card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 20px;
-      padding: 22px 24px;
-      margin-bottom: 16px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+    .comp-box {
+      border-radius: 16px;
+      padding: 18px 20px;
+      border: 1.5px solid var(--slate-border);
+      background: var(--slate-bg);
+    }
+    .comp-box.teal {
+      background: var(--teal-bg);
+      border-color: var(--teal-border);
     }
 
-    .card-kicker {
+    .comp-label {
       font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
+      color: #475569;
       margin-bottom: 10px;
     }
+    .comp-box.teal .comp-label { color: var(--teal-deep); }
 
-    .slate-card {
-      background: #f8fafc;
-      border-color: #cbd5e1;
-    }
-    .slate-card .card-kicker { color: var(--slate-stroke); }
-
-    .teal-card {
-      background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
-      border-color: #99f6e4;
-    }
-    .teal-card .card-kicker { color: var(--teal-deep); }
-
-    .flow-row {
+    .steps {
       display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .pill {
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .pill-slate {
-      background: var(--slate-bg);
-      border: 1px solid #cbd5e1;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.5px;
       color: #334155;
     }
+    .comp-box.teal .steps { color: var(--teal-text); }
+    .steps span b { font-weight: 600; color: var(--ink); }
+    .comp-box.teal .steps span b { color: #0f766e; }
 
-    .pill-teal {
-      background: var(--teal-bg);
-      border: 1px solid #5eead4;
-      color: var(--teal-text);
+    /* Section heading */
+    .sec-head {
+      margin: 30px 0 14px;
     }
-
-    .pill-amber {
-      background: var(--amber-bg);
-      border: 1px solid #fcd34d;
-      color: var(--amber-text);
+    .sec-head h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 30px;
+      font-weight: 400;
+      color: #0f172a;
+      margin-bottom: 4px;
     }
-
-    .arrow {
-      color: #94a3b8;
-      font-weight: 700;
+    .sec-head p {
       font-size: 14px;
+      color: var(--muted);
     }
 
-    .sting {
-      font-size: 14.5px;
-      line-height: 1.5;
-      color: #334155;
-      border-left: 3px solid var(--amber);
-      background: var(--amber-bg);
-      padding: 10px 14px;
-      border-radius: 8px;
+    /* Grounded subject cards */
+    .subject-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.04);
     }
 
-    .sting strong { color: var(--amber-text); }
-
-    .story-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin: 12px 0 14px;
+    .sub-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #efece4;
     }
-
-    .story {
-      background: #ffffff;
-      border: 1px solid #e5e0d5;
-      border-radius: 12px;
-      padding: 12px 13px;
-      font-size: 12.8px;
-      line-height: 1.4;
-      color: #334155;
+    .sub-top h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
     }
-
-    .story b {
-      display: block;
+    .domain-tag {
       font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .anatomy {
+      display: grid;
+      grid-template-columns: 155px 1fr;
+      gap: 10px 16px;
+      font-size: 13.5px;
+    }
+    .an-k {
+      font-size: 11px;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--teal-deep);
-      margin-bottom: 3px;
+      padding-top: 2px;
     }
-
-    .compass-line {
-      font-size: 13.5px;
-      color: var(--teal-text);
-      font-weight: 600;
-      background: var(--teal-bg);
-      border: 1px dashed var(--teal);
-      border-radius: 10px;
-      padding: 10px 13px;
+    .an-v {
+      color: #334155;
+      line-height: 1.5;
     }
-
-    .quote-punch {
-      text-align: center;
-      padding: 20px 18px;
-      margin: 18px 0;
-    }
-
-    .quote-punch p {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: clamp(24px, 4vw, 32px);
-      line-height: 1.2;
+    .an-v code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 5px;
       color: #0f172a;
     }
 
-    .quote-punch em {
-      color: var(--teal-deep);
-      font-style: italic;
+    /* Calm human closing */
+    .closing {
+      margin-top: 30px;
+      border-top: 1.5px solid var(--border);
+      padding-top: 22px;
+      font-size: 15px;
+      color: #334155;
+      line-height: 1.65;
+    }
+    .closing p { margin-bottom: 12px; }
+    .closing strong { color: #0f172a; }
+    .closing-q {
+      margin-top: 14px;
+      background: var(--amber-bg);
+      border-left: 3px solid #d97706;
+      padding: 12px 16px;
+      border-radius: 8px;
+      color: #78350f;
+      font-size: 14.5px;
     }
 
-    .cta-card {
-      background: #0f172a;
-      color: #f8fafc;
-      border-radius: 20px;
-      padding: 24px 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    @media (max-width: 620px) {
+      .wrap { padding: 32px 16px 56px; }
+      .compare { grid-template-columns: 1fr; }
+      .anatomy { grid-template-columns: 1fr; gap: 3px; }
+      .an-k { padding-top: 8px; }
     }
-
-    .cta-card h2 {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: 28px;
-      font-weight: 400;
-      line-height: 1.15;
-    }
-
-    .cta-card p {
-      font-size: 14px;
-      color: #cbd5e1;
-      line-height: 1.5;
-    }
-
-    .cta-tag {
-      display: inline-block;
-      align-self: flex-start;
-      margin-top: 4px;
-      padding: 8px 14px;
-      border-radius: 99px;
-      background: var(--teal);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .foot-note {
-      text-align: center;
-      font-size: 12px;
-      color: #94a3b8;
-      margin-top: 18px;
-    }
-
-    @media (max-width: 560px) {
-      .wrap { padding: 28px 16px 48px; }
-      .story-grid { grid-template-columns: 1fr; }
-      .card { padding: 18px; }
-    }
-
     @media (prefers-reduced-motion: reduce) {
-      .beat { animation: none; }
+      .fade { animation: none; }
     }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <header class="beat">
-      <div class="eyebrow">A 20-Second Thought for 4Decades</div>
-      <h1>Most career discovery is <em>backwards.</em></h1>
-      <p class="lead">
-        Role simulations are genuinely smarter than committing 4 years blind.
-        <strong>The mistake happens one step earlier.</strong>
+    <header class="fade">
+      <div class="kicker">A Short Note Before We Talk</div>
+      <h1>Before choosing a career, most students never see <em>what a subject actually is.</em></h1>
+      <p class="intro">
+        School teaches chapters to pass exams. Career platforms let students try a slice of a job — which is genuinely more useful than choosing blindly.
+        <strong>What's still missing in between is the subject itself:</strong> what a field tries to understand, the core concepts holding it together, how it verifies claims, and how it connects to other disciplines.
       </p>
     </header>
 
-    <section class="card slate-card beat">
-      <div class="card-kicker">Why the usual approach breaks</div>
-      <div class="flow-row">
-        <span class="pill pill-slate">Pick a label (IB / VC / JEE)</span>
-        <span class="arrow">→</span>
-        <span class="pill pill-slate">Try a slice of the job</span>
-        <span class="arrow">→</span>
-        <span class="pill pill-slate">Hope it fits</span>
+    <section class="compare fade d1">
+      <div class="comp-box">
+        <div class="comp-label">Usual Path · Label / Task First</div>
+        <div class="steps">
+          <span>1. Pick a familiar label <b>(IB, MBBS, CS, CA)</b></span>
+          <span>2. Memorize terms or try a mock workflow</span>
+          <span>3. Judge whether you "like the vibe"</span>
+          <span>4. Commit years before seeing the bigger field</span>
+        </div>
       </div>
-      <div class="sting">
-        <strong>The blind spot:</strong> Drop a student into a role with no thinking tools yet, and they don't reject the field — they reject the <em>jargon and friction</em>.
+      <div class="comp-box teal">
+        <div class="comp-label">Missing Layer · Knowledge First</div>
+        <div class="steps">
+          <span>1. Understand the <b>core question</b> of the subject</span>
+          <span>2. Build the <b>foundational concepts</b> that unlock it</span>
+          <span>3. See <b>how claims are tested</b> in that field</span>
+          <span>4. Discover <b>connected fields &amp; real domains</b></span>
+        </div>
       </div>
     </section>
 
-    <div class="quote-punch beat">
-      <p>Students don't need a smaller map.<br />They need <em>a better compass.</em></p>
+    <div class="sec-head fade d2">
+      <h2>What that actually looks like (two real subjects)</h2>
+      <p>No cute analogies — just the real structure of knowledge underneath two very different disciplines.</p>
     </div>
 
-    <section class="card teal-card beat">
-      <div class="card-kicker">Same 5 questions unlock every field</div>
-      <div class="story-grid">
-        <div class="story"><b>Finance · Chai Stall</b>Cash today vs. late orders. Supplier credit. Rainy-day odds.</div>
-        <div class="story"><b>Medicine · A Fever</b>Heat slows germs. Pills hide symptoms. Compare two groups.</div>
-        <div class="story"><b>Engineering · IPL Night</b>Bike speed limit. Speed bonuses. 2 lakh orders at halftime.</div>
-        <div class="story"><b>Policy · Helmet Fines</b>Cut injuries, not fines. ₹100 plastic caps. Real hospital data.</div>
+    <section class="subject-card fade d2">
+      <div class="sub-top">
+        <h3>Economics &amp; Finance</h3>
+        <span class="domain-tag">Social Sciences</span>
       </div>
-      <div class="compass-line">
-        Finance isn't the whole map — it's just one door. The same compass works across Physical, Life, Health &amp; Social Sciences.
+      <div class="anatomy">
+        <div class="an-k">Core question</div>
+        <div class="an-v">How are scarce resources allocated, priced, and financed over time under uncertainty?</div>
+
+        <div class="an-k">Foundational concepts</div>
+        <div class="an-v">Supply &amp; demand · Opportunity cost · Time value of money (<code>PV = FV / (1+r)<sup>n</sup></code>) · Risk vs. return · Accounting identity (<code>Assets = Liabilities + Equity</code>)</div>
+
+        <div class="an-k">How it verifies claims</div>
+        <div class="an-v">Financial statements, historical market data, natural experiments, and statistical comparison (separating correlation from cause).</div>
+
+        <div class="an-k">Connects directly to</div>
+        <div class="an-v"><strong>Mathematics</strong> (probability, optimization) · <strong>Psychology</strong> (decision biases) · <strong>Law &amp; Policy</strong> (contracts, taxation, regulation)</div>
+
+        <div class="an-k">Where it actually leads</div>
+        <div class="an-v">Corporate finance · Central banking &amp; macro policy · Insurance &amp; risk modeling · Credit &amp; equity research · Development economics</div>
       </div>
     </section>
 
-    <section class="cta-card beat">
-      <h2>Zero pitch. Just a sharp conversation.</h2>
+    <section class="subject-card fade d3">
+      <div class="sub-top">
+        <h3>Biology &amp; Medicine</h3>
+        <span class="domain-tag">Life &amp; Health Sciences</span>
+      </div>
+      <div class="anatomy">
+        <div class="an-k">Core question</div>
+        <div class="an-v">How do living systems maintain function, adapt, and break down — and how do we intervene safely?</div>
+
+        <div class="an-k">Foundational concepts</div>
+        <div class="an-v">Cell structure &amp; cellular energy (ATP) · Central dogma (<code>DNA → RNA → Protein</code>) · Homeostasis (glucose, temperature, pH regulation) · Pathogens &amp; immune response</div>
+
+        <div class="an-k">How it verifies claims</div>
+        <div class="an-v">Controlled laboratory experiments, randomized clinical trials (measuring outcomes against a control group), and diagnostic sensitivity/specificity.</div>
+
+        <div class="an-k">Connects directly to</div>
+        <div class="an-v"><strong>Chemistry</strong> (molecular reactions, drug design) · <strong>Physics</strong> (fluid pressure, optics, MRI/imaging) · <strong>Statistics</strong> (trial evidence, false positives)</div>
+
+        <div class="an-k">Where it actually leads</div>
+        <div class="an-v">Clinical medicine · Pharmacology · Epidemiology &amp; public health · Genetics &amp; biotechnology · Neuroscience</div>
+      </div>
+    </section>
+
+    <section class="closing fade d4">
       <p>
-        I've been exploring a different way to help students actually understand a field <em>before</em> they lock into a label or a track.
-        Since your team watches students go through this every day, I'd love to jam on what holds up in the real world — and where my thinking breaks.
+        Economics &amp; Finance is just one corner of a much larger map of knowledge — right beside Physics, Computer Science, Law, Psychology, Earth Science, Engineering, and the Humanities.
+        When someone actually understands the <strong>real concepts and connections</strong> of a subject first, career roles stop being blind guesses and become much clearer outcomes.
       </p>
-      <span class="cta-tag">Reply with a time for a 20-min chat →</span>
+      <p>
+        That's the thinking I've been exploring. Since your team at 4Decades watches students navigate this gap firsthand, I'd genuinely love to hear how you see it.
+      </p>
+      <div class="closing-q">
+        <strong>One question I'm genuinely curious to ask you:</strong> When a student struggles with or dislikes one of your simulations, how often is it because they don't like the work — versus not having the underlying subject clarity yet?
+      </div>
     </section>
-
-    <div class="foot-note">3 questions I'm curious to ask you · Where students stall · Checklist pressure · What's beyond 4 tracks</div>
   </main>
 </body>
 </html>
