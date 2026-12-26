@@ -1,0 +1,38 @@
+{
+  "schema": "antigravity-hub/v1",
+  "name": "One Compass Note",
+  "tagline": "A single-page visual note showing why career discovery is backwards and how real subject knowledge is structured before picking a path.",
+  "category": "website",
+  "status": "active",
+  "accent": "#0d9488",
+  "liveUrl": "https://autistickrishna.github.io/one-compass-note/",
+  "webEntry": "index.html",
+  "runCommand": "python3 -m http.server 8424",
+  "highlights": [
+    "Self-contained single-file HTML/CSS site with zero build step or backend",
+    "Inline SVG diagram contrasting Label/Task First vs. Knowledge First",
+    "4 mini-SVG Thinking Model cards (First Principles, Systems & Incentives, How It Verifies, Trade-Offs)",
+    "Two grounded SVG subject knowledge graphs: Economics & Finance and Biology & Medicine",
+    "Radial 4-world Human Knowledge zoom-out map rendered at full contrast with no fade delay"
+  ],
+  "connections": [
+    "GitHub repository: autistickrishna/one-compass-note (public)",
+    "GitHub Pages deployment (main branch, HTTPS enforced)"
+  ],
+  "nextSteps": [
+    "Add Open Graph meta tags (og:title, og:description, og:image) for sharper chat previews",
+    "Add a clean @media print rule for one-click PDF snapshots from the browser",
+    "Optionally add a third grounded subject SVG if a future audience warrants it"
+  ],
+  "links": [
+    {
+      "label": "Live Site",
+      "url": "https://autistickrishna.github.io/one-compass-note/"
+    },
+    {
+      "label": "GitHub Repo",
+      "url": "https://github.com/autistickrishna/one-compass-note"
+    }
+  ],
+  "securityNote": "None — this public repository holds only static HTML and hub metadata, with no secrets, keys, or private notes."
+}
