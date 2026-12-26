@@ -1,32 +1,120 @@
 {
-  "schema": "antigravity-hub/v1",
+  "schema": "antigravity-hub/v2",
   "name": "One Compass Note",
-  "tagline": "A single-page visual note showing why career discovery is backwards and how real subject knowledge is structured before picking a path.",
-  "category": "website",
+  "tagline": "Most career discovery is backwards — students never see what a subject actually is before choosing a path.",
+  "audience": "Role-simulation and career-discovery builders (written specifically for a conversation with 4Decades) and anyone rethinking how fields are explored.",
+  "problem": "Students jump straight from memorizing exam chapters to picking a degree or trying a mock job task, skipping the actual structure, core concepts, and cross-field connections of the subject itself.",
+  "pitch": "Role simulations are way smarter than committing four years blind — the mistake happens one step earlier. Students jump from exam chapters to trying a mock job task without ever seeing what the subject actually looks like, how it verifies claims, or what else it connects to. This one-page visual note shows that missing layer in under a minute using two real subjects, then ends on one honest question.",
+  "category": "showcase",
   "status": "active",
   "accent": "#0d9488",
   "liveUrl": "https://autistickrishna.github.io/one-compass-note/",
   "webEntry": "index.html",
   "runCommand": "python3 -m http.server 8424",
+  "demoSteps": [
+    "Step 1: Open the live link and pause on the stacked headline ('Most career discovery is backwards' + 'Before choosing a career, most students never see what a subject actually is').",
+    "Step 2: Trace the top SVG diagram from the amber dashed 'Skipped: Subject Clarity' gap down to the teal 'Knowledge First' path.",
+    "Step 3: Show the 4 mini-SVG Thinking Models, then walk across Economics & Finance and Biology & Medicine to prove the same real knowledge shape holds across disciplines.",
+    "Step 4: Zoom out to the 4-world Human Knowledge map and close cleanly on the amber question without pitching."
+  ],
+  "mindMap": {
+    "centerSub": "Subject-First Visual Note",
+    "branches": [
+      {
+        "label": "The Problem",
+        "color": "#64748b",
+        "items": [
+          {
+            "label": "Backwards Ordering",
+            "detail": "Students jump from exam memorization directly to career labels before understanding the subject underneath.",
+            "url": "https://autistickrishna.github.io/one-compass-note/"
+          },
+          {
+            "label": "Skipped Middle Layer",
+            "detail": "Without a mental model yet, learners may reject jargon and task friction instead of the actual discipline.",
+            "url": "https://autistickrishna.github.io/one-compass-note/"
+          }
+        ]
+      },
+      {
+        "label": "The Thinking Lens",
+        "color": "#d97706",
+        "items": [
+          {
+            "label": "First Principles",
+            "detail": "Decompose an intimidating subject into the core problem it is really trying to solve.",
+            "url": "https://autistickrishna.github.io/one-compass-note/"
+          },
+          {
+            "label": "Systems & Incentives",
+            "detail": "Spot the feedback loops and rewards shaping real behavior inside the field.",
+            "url": "https://autistickrishna.github.io/one-compass-note/"
+          },
+          {
+            "label": "How It Verifies",
+            "detail": "Understand whether claims are checked via math proof, controlled trials, market data, or precedent.",
+            "url": "https://autistickrishna.github.io/one-compass-note/"
+          },
+          {
+            "label": "Trade-Offs",
+            "detail": "See what breaks, conflicts, or remains genuinely unresolved in practice.",
+            "url": "https://autistickrishna.github.io/one-compass-note/"
+          }
+        ]
+      },
+      {
+        "label": "Grounded Subject Proofs",
+        "color": "#0d9488",
+        "items": [
+          {
+            "label": "Economics & Finance",
+            "detail": "Core scarcity/pricing question flowing through real concepts (PV/FV, risk/return) into Math, Psychology, and Law.",
+            "url": "https://autistickrishna.github.io/one-compass-note/"
+          },
+          {
+            "label": "Biology & Medicine",
+            "detail": "Core living-systems question flowing through ATP, DNA→RNA→Protein, homeostasis, and immunity into Chemistry, Physics, and Statistics.",
+            "url": "https://autistickrishna.github.io/one-compass-note/"
+          }
+        ]
+      },
+      {
+        "label": "Zoom-Out & Close",
+        "color": "#0f766e",
+        "items": [
+          {
+            "label": "4-World Knowledge Map",
+            "detail": "Shows Economics & Finance and Biology & Medicine as just two lit nodes inside Physical, Life, Health, and Social & Humanities.",
+            "url": "https://autistickrishna.github.io/one-compass-note/"
+          },
+          {
+            "label": "Open Builder Question",
+            "detail": "Closes cleanly on whether simulation drop-off reflects dislike of the work or missing subject clarity.",
+            "url": "https://autistickrishna.github.io/one-compass-note/"
+          }
+        ]
+      }
+    ]
+  },
   "highlights": [
-    "Self-contained single-file HTML/CSS site with zero build step or backend",
-    "Inline SVG diagram contrasting Label/Task First vs. Knowledge First",
-    "4 mini-SVG Thinking Model cards (First Principles, Systems & Incentives, How It Verifies, Trade-Offs)",
-    "Two grounded SVG subject knowledge graphs: Economics & Finance and Biology & Medicine",
-    "Radial 4-world Human Knowledge zoom-out map rendered at full contrast with no fade delay"
+    "Reframes career discovery respectfully in under 40 seconds without sounding like a pitch",
+    "Uses real, grounded concepts instead of analogies or marketing buzzwords",
+    "Speaks one cohesive inline-SVG visual language at full contrast with zero fade delay",
+    "Connects single subjects outward to adjacent disciplines and the broader map of human knowledge",
+    "Ends on one sharp, open question that immediately sparks a real conversation"
   ],
   "connections": [
-    "GitHub repository: autistickrishna/one-compass-note (public)",
-    "GitHub Pages deployment (main branch, HTTPS enforced)"
+    "GitHub Pages live site: autistickrishna/one-compass-note",
+    "Referenced audience: 4Decades (explicitly named in closing copy)"
   ],
   "nextSteps": [
-    "Add Open Graph meta tags (og:title, og:description, og:image) for sharper chat previews",
-    "Add a clean @media print rule for one-click PDF snapshots from the browser",
-    "Optionally add a third grounded subject SVG if a future audience warrants it"
+    "Add Open Graph meta tags (og:title, og:description, og:image) for richer chat previews",
+    "Add section anchor IDs so individual diagrams can be deep-linked directly from the Hub Mind Map",
+    "Generalize the closing line if reusing the page for audiences beyond 4Decades"
   ],
   "links": [
     {
-      "label": "Live Site",
+      "label": "Live Note",
       "url": "https://autistickrishna.github.io/one-compass-note/"
     },
     {
@@ -34,5 +122,5 @@
       "url": "https://github.com/autistickrishna/one-compass-note"
     }
   ],
-  "securityNote": "None — this public repository holds only static HTML and hub metadata, with no secrets, keys, or private notes."
+  "securityNote": "None inside this public repository — keep any private prep notes, call sheets, and unrelated internal architecture strictly outside this repo."
 }
