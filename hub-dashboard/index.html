@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Compass Note — Hub Dashboard</title>
+  <style>
+    :root {
+      --bg: #f5f6fa;
+      --surface: #ffffff;
+      --border: #e5e7eb;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --accent: #0d9488;
+      --accent-dark: #0f766e;
+      --accent-soft: #f0fdfa;
+      --accent-border: #99f6e4;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --radius: 16px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    /* Header / Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 3px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #475569;
+    }
+    .pill.accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-dark);
+    }
+    .pill.amber {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 6px;
+    }
+
+    .tagline {
+      font-size: 15px;
+      color: #334155;
+      margin-bottom: 12px;
+    }
+
+    .meta-line {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .meta-line strong { color: var(--ink); font-weight: 600; }
+
+    .pitch-box {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pitch-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent-dark);
+    }
+    .pitch-box p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #134e4a;
+    }
+    .copy-btn {
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--accent-border);
+      background: var(--surface);
+      color: var(--accent-dark);
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #ccfbf1; }
+
+    /* Sections */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .sec-head h2 {
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .sec-head span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Launcher Grid */
+    .launch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+    }
+    .launch-card {
+      text-decoration: none;
+      color: inherit;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      background: #fafbfd;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+    }
+    .launch-card:hover {
+      border-color: var(--accent);
+      background: var(--surface);
+      transform: translateY(-1px);
+    }
+    .launch-card.primary {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+    .lc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .launch-card.primary .lc-top { color: var(--accent-dark); }
+    .launch-card strong { font-size: 13.5px; color: var(--ink); }
+    .launch-card small { font-size: 11.8px; color: var(--muted); line-height: 1.38; }
+
+    /* Showcase Flow */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .flow-step {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      background: #fafbfd;
+    }
+    .flow-num {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+    .flow-step h3 { font-size: 13.5px; margin-bottom: 4px; }
+    .flow-step p { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+    /* Two-column split */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .two-col .section { margin-bottom: 0; }
+
+    /* Thinking Models & Subject Proofs */
+    .lens-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .lens-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fafbfd;
+      font-size: 12px;
+    }
+    .lens-card strong { display: block; font-size: 12.5px; color: var(--accent-dark); margin-bottom: 3px; }
+    .lens-card span { color: var(--muted); }
+
+    .subject-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .subject-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: var(--surface);
+    }
+    .subject-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .subject-top h3 { font-size: 14px; }
+    .subject-list {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 5px 10px;
+      font-size: 12px;
+    }
+    .subject-list b { color: var(--accent-dark); font-size: 11px; }
+    .subject-list span { color: #334155; }
+
+    /* Live Demo Steps */
+    .demo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .demo-item {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fafbfd;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .demo-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 6px;
+      padding: 2px 6px;
+      text-align: center;
+    }
+
+    /* Checklist */
+    .check-list { display: flex; flex-direction: column; gap: 8px; }
+    .chk-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fafbfd;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .chk-row input { margin-top: 2px; accent-color: var(--accent); cursor: pointer; }
+    .chk-row.done span { text-decoration: line-through; color: #94a3b8; }
+
+    .gap-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12.3px;
+      color: #475569;
+    }
+    .gap-item {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: #78350f;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    @media (max-width: 820px) {
+      .hero, .two-col, .subject-grid { grid-template-columns: 1fr; }
+      .flow-grid, .lens-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .page { padding: 16px 14px 48px; }
+      .flow-grid, .lens-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="status-row">
+          <span class="pill accent">Active Showcase</span>
+          <span class="pill">Public Static Site</span>
+          <span class="pill amber">Zero Backend / Zero Secrets</span>
+        </div>
+        <h1>One Compass Note</h1>
+        <p class="tagline">Most career discovery is backwards — students never see what a subject actually is before choosing a path.</p>
+        <p class="meta-line"><strong>For:</strong> Career-discovery &amp; role-simulation builders (written specifically for a conversation with 4Decades), educators, and students rethinking how fields are explored.</p>
+      </div>
+
+      <div class="pitch-box">
+        <div class="pitch-head">
+          <span>30-Second Spoken Pitch</span>
+          <button class="copy-btn" id="copyPitch">Copy</button>
+        </div>
+        <p id="pitchText">Role simulations are way smarter than committing four years blind — the mistake happens one step earlier. Students jump from exam chapters to trying a mock job task without ever seeing what the subject actually looks like, how it verifies claims, or what else it connects to. This one-page visual note shows that missing layer in under a minute using two real subjects, then ends on one honest question.</p>
+      </div>
+    </section>
+
+    <!-- Direct Launcher -->
+    <section class="section">
+      <div class="sec-head">
+        <h2>Project Launcher</h2>
+        <span>Public assets &amp; repo docs (relative paths only)</span>
+      </div>
+      <div class="launch-grid">
+        <a class="launch-card primary" href="https://autistickrishna.github.io/one-compass-note/" target="_blank" rel="noopener">
+          <div class="lc-top"><span>Live Site</span><span>↗</span></div>
+          <strong>GitHub Pages Note</strong>
+          <small>Published HTTPS single-page visual note ready to share in chat.</small>
+        </a>
+        <a class="launch-card" href="../index.html">
+          <div class="lc-top"><span>Local Entry</span><span>→</span></div>
+          <strong>index.html</strong>
+          <small>Open the self-contained visual note directly via relative path.</small>
+        </a>
+        <a class="launch-card" href="https://github.com/autistickrishna/one-compass-note" target="_blank" rel="noopener">
+          <div class="lc-top"><span>Repository</span><span>↗</span></div>
+          <strong>autistickrishna/one-compass-note</strong>
+          <small>Public repo (main branch, GitHub Pages deployed from /).</small>
+        </a>
+        <a class="launch-card" href="../HUB_STORY_BRIEF.md">
+          <div class="lc-top"><span>Brief</span><span>→</span></div>
+          <strong>HUB_STORY_BRIEF.md</strong>
+          <small>Full story, pitch, mind map, demo walkthrough, and honest gaps.</small>
+        </a>
+        <a class="launch-card" href="../HUB_BRIEF.md">
+          <div class="lc-top"><span>Blueprint</span><span>→</span></div>
+          <strong>HUB_BRIEF.md</strong>
+          <small>Technical overview, entry points, and structure notes.</small>
+        </a>
+        <a class="launch-card" href="../.antigravity/hub.json">
+          <div class="lc-top"><span>Metadata</span><span>→</span></div>
+          <strong>.antigravity/hub.json</strong>
+          <small>Structured antigravity-hub/v2 metadata &amp; mind-map schema.</small>
+        </a>
+        <a class="launch-card" href="../.antigravity/context.md">
+          <div class="lc-top"><span>Context</span><span>→</span></div>
+          <strong>.antigravity/context.md</strong>
+          <small>Quick refresher for reopening this project weeks later.</small>
+        </a>
+      </div>
+    </section>
+
+    <!-- Argument Flow -->
+    <section class="section">
+      <div class="sec-head">
+        <h2>Showcase Flow (6 Beats)</h2>
+        <span>The exact order someone reads the live note in ~40 seconds</span>
+      </div>
+      <div class="flow-grid">
+        <div class="flow-step">
+          <div class="flow-num">01 · THE REFRAME</div>
+          <h3>Backwards Ordering</h3>
+          <p>Acknowledges role simulations beat 4 blind years, then points one step earlier to the missing subject view.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">02 · MISSING LAYER</div>
+          <h3>Label vs. Knowledge Path</h3>
+          <p>SVG contrast between skipping straight from exam chapters to roles vs. building subject clarity first.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">03 · THINKING LENS</div>
+          <h3>4 Reusable Questions</h3>
+          <p>Personal habit for walking into any unfamiliar subject without memorizing a wall of chapters.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">04 · REAL PROOF A</div>
+          <h3>Economics &amp; Finance</h3>
+          <p>Grounded concept graph (PV/FV, supply/demand, risk/return) linking Math, Psychology &amp; Law.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">05 · REAL PROOF B</div>
+          <h3>Biology &amp; Medicine</h3>
+          <p>Same graph shape applied to ATP, DNA→RNA→Protein, homeostasis, Chemistry, Physics &amp; Stats.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">06 · ZOOM-OUT &amp; CLOSE</div>
+          <h3>4-World Map + 1 Question</h3>
+          <p>Shows those two examples are just 2 lit nodes in human knowledge — ends on one honest question, no CTA.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Thinking Lens & Grounded Subject Proofs -->
+    <section class="section">
+      <div class="sec-head">
+        <h2>Core Concepts Inside the Note</h2>
+        <span>4 thinking models + 2 grounded subject graphs</span>
+      </div>
+      <div class="lens-grid">
+        <div class="lens-card"><strong>First Principles</strong><span>What problem is this field really trying to solve?</span></div>
+        <div class="lens-card"><strong>Systems &amp; Incentives</strong><span>What loops and rewards drive real behavior?</span></div>
+        <div class="lens-card"><strong>How It Verifies</strong><span>Math proof, controlled trials, data, or precedent?</span></div>
+        <div class="lens-card"><strong>Trade-Offs</strong><span>What breaks, conflicts, or remains unsolved?</span></div>
+      </div>
+
+      <div class="subject-grid">
+        <div class="subject-card">
+          <div class="subject-top"><h3>Economics &amp; Finance</h3><span class="pill amber">Social Sciences</span></div>
+          <div class="subject-list">
+            <b>Question</b><span>How are scarce resources priced &amp; financed under uncertainty?</span>
+            <b>Foundations</b><span>Supply &amp; Demand · Time Value (PV/FV) · Risk vs. Return · Assets = Liab + Equity</span>
+            <b>Connects To</b><span>Mathematics · Psychology · Law &amp; Policy</span>
+            <b>Domains</b><span>Corporate Finance · Equity &amp; Credit · Insurance · Macro Policy</span>
+          </div>
+        </div>
+        <div class="subject-card">
+          <div class="subject-top"><h3>Biology &amp; Medicine</h3><span class="pill accent">Life &amp; Health</span></div>
+          <div class="subject-list">
+            <b>Question</b><span>How do living systems function, fail, and recover safely?</span>
+            <b>Foundations</b><span>Cells &amp; ATP · DNA → RNA → Protein · Homeostasis · Immune Response</span>
+            <b>Connects To</b><span>Chemistry · Physics · Statistics</span>
+            <b>Domains</b><span>Pharmacology &amp; Biotech · Diagnostics · Clinical Medicine · Public Health</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo Walkthrough & Checklist -->
+    <div class="two-col">
+      <section class="section">
+        <div class="sec-head">
+          <h2>How to Demo It Live</h2>
+          <span>~60 seconds</span>
+        </div>
+        <div class="demo-list">
+          <div class="demo-item"><span class="demo-badge">Step 1</span><span>Open the live site and pause on the stacked headline — acknowledge role simulations before naming the gap.</span></div>
+          <div class="demo-item"><span class="demo-badge">Step 2</span><span>Trace the top SVG from the amber dashed <em>Skipped: Subject Clarity</em> gap down to the teal <em>Knowledge First</em> path.</span></div>
+          <div class="demo-item"><span class="demo-badge">Step 3</span><span>Show the 4 Thinking Models, then compare <em>Economics &amp; Finance</em> beside <em>Biology &amp; Medicine</em>.</span></div>
+          <div class="demo-item"><span class="demo-badge">Step 4</span><span>Point to the 4-world radial map, read the closing amber question, and stop talking to let them answer.</span></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sec-head">
+          <h2>Next Steps Checklist</h2>
+          <span id="checkCount">0 / 4 done</span>
+        </div>
+        <div class="check-list" id="checkList">
+          <label class="chk-row"><input type="checkbox" data-k="og" /><span>Add Open Graph tags (<code>og:title</code>, <code>og:description</code>, <code>og:image</code>) for richer chat previews.</span></label>
+          <label class="chk-row"><input type="checkbox" data-k="anchors" /><span>Add section anchor IDs so each diagram can be deep-linked from the Hub.</span></label>
+          <label class="chk-row"><input type="checkbox" data-k="print" /><span>Add a clean <code>@media print</code> rule for one-click PDF exports straight from the live site.</span></label>
+          <label class="chk-row"><input type="checkbox" data-k="generalize" /><span>Generalize the single closing mention of 4Decades if reusing this page for other audiences.</span></label>
+        </div>
+
+        <div class="sec-head" style="margin:14px 0 8px;">
+          <h2 style="font-size:13.5px;">Honest Gaps</h2>
+        </div>
+        <div class="gap-list">
+          <div class="gap-item">Physical Sciences (Physics / CS / Engineering) appears on the 4-world map without its own full SVG graph yet.</div>
+          <div class="gap-item">Public repository only — keep any private prep notes, call sheets, and unrelated internal files strictly outside this repo.</div>
+        </div>
+      </section>
+    </div>
+
+    <div class="footer-note">Self-contained public dashboard for Antigravity Hub · Zero secrets, zero external build step</div>
+  </main>
+
+  <script>
+    const copyBtn = document.getElementById("copyPitch");
+    const pitchText = document.getElementById("pitchText").textContent.trim();
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(pitchText);
+        copyBtn.textContent = "Copied";
+        setTimeout(() => (copyBtn.textContent = "Copy"), 1400);
+      } catch {
+        copyBtn.textContent = "Select text";
+      }
+    });
+
+    const rows = Array.from(document.querySelectorAll(".chk-row"));
+    const countEl = document.getElementById("checkCount");
+    function updateCount() {
+      const done = rows.filter(r => r.querySelector("input").checked).length;
+      countEl.textContent = `${done} / ${rows.length} done`;
+    }
+    rows.forEach(row => {
+      const cb = row.querySelector("input");
+      const key = `ocn_dash_${cb.dataset.k}`;
+      cb.checked = localStorage.getItem(key) === "1";
+      row.classList.toggle("done", cb.checked);
+      cb.addEventListener("change", () => {
+        localStorage.setItem(key, cb.checked ? "1" : "0");
+        row.classList.toggle("done", cb.checked);
+        updateCount();
+      });
+    });
+    updateCount();
+  </script>
+</body>
+</html>
